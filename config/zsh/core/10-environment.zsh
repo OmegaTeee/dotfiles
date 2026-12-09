@@ -10,7 +10,6 @@ export UV_TOOL_DIR="${HOME}/uv-tools"
 export UV_CACHE_DIR="${HOME}/uv-cache"
 
 export PYTORCH_ENABLE_MPS_FALLBACK=1
-export PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8
 
 export PH_ROUTER_URL="http://127.0.0.1:9090"
 # llama.cpp router alias for the small transform daemon (presets.ini).
