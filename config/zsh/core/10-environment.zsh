@@ -13,7 +13,9 @@ export PYTORCH_ENABLE_MPS_FALLBACK=1
 export PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8
 
 export PH_ROUTER_URL="http://127.0.0.1:9090"
-export PH_DAEMON_MODEL="qwopus3-5-9b-coder-flash-i1"
+# llama.cpp router alias for the small transform daemon (presets.ini).
+# LM Studio's id for the same model is lfm2-1.2b-tool (set in apps.d/70-ai-clients.zsh).
+export PH_DAEMON_MODEL="daemon"
 
 export LM_STUDIO_API_URL="http://127.0.0.1:1234/v1"
 
