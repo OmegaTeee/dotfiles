@@ -1,5 +1,5 @@
 {
-  "recommendations": [],
+  "recommendations": ["tetradresearch.vscode-h2o", "stubbedev.shell-lsp"],
   "unwantedRecommendations": [
     "anatolkaczmarek.python-setup-mac",
     "anatolkaczmarek.python-setup-core",

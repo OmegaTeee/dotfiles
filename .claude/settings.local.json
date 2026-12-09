@@ -1,6 +1,12 @@
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8788/p/dotfiles",
-    "HEADROOM_OUTPUT_SHAPER": "1"
-  }
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787/p/dotfiles",
+    "HEADROOM_OUTPUT_SHAPER": "1",
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "hooks": {},
+  "enabledPlugins": {
+    "headroom@headroom-marketplace": true
+  },
+  "outputStyle": "Proactive"
 }

@@ -30,4 +30,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **`config/zsh/themes/`**: an unused symlink into the versioned Homebrew path `Cellar/powerlevel10k/1.20.0`, which would have broken on the next `brew upgrade`, and a byte-identical copy of Homebrew's `powerlevel10k.zsh-theme`. Nothing loaded either. `core/90-prompt.zsh` sources the theme from `/opt/homebrew/share/powerlevel10k`, which Homebrew repoints on upgrade.
 
 ### Fixed
+- Colima uses the existing `~/.colima` directory explicitly when present, avoiding XDG discovery warnings. An explicit `COLIMA_HOME` still takes precedence.
 - **XDG completions load**: `core/60-completions.zsh` now adds `${XDG_DATA_HOME:-~/.local/share}/zsh/site-functions` to `fpath`. Installers that follow XDG put completions there (zshellcheck's adds `_zshellcheck`), but their usual `fpath+=` line goes into `~/.zshrc`, which this setup never reads. Run `zsh-rebuild-completions` once so the cached completion dump picks up new entries.

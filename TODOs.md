@@ -1,9 +1,15 @@
 # TODOs
 
 Status: active
-Updated: 2026-11-20
+Updated: 2026-12-01
 
 Deliberate follow-up work for the dotfiles repository. Keep items concrete, scoped and verifiable. Record finished work in [`CHANGELOG.md`](CHANGELOG.md) and remove it from here.
+
+## Later: local Ornith Python project health agent
+
+- [ ] Verify the local Ornith version and its agent, skill, and scheduling interfaces. Pilot on one explicitly enrolled Python project.
+- [ ] Design three skills for inventory, health checks, and remediation proposals. Inventory should identify the project root, Python pin, manifest, lockfile, and interpreter. Health checks should report lock drift and dependency metadata issues. Run project tests only when configured for that project.
+- [ ] Start with a local, read-only report. Keep credentials and personal paths out of reports, and require approval for environment rebuilds, dependency updates, network activity, and changes to files. Validate the pilot on a healthy project and a fixture with a stale lockfile.
 
 ## Node globals
 

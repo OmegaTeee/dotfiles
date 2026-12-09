@@ -11,7 +11,8 @@
 # or your Mac home is written; the container is removed afterwards.
 #
 # Env overrides:
-#   COLIMA_TEST_CONTEXT  docker context   (default: colima-linux-vm)
+#   COLIMA_TEST_CONTEXT  docker context   (default: colima-$COLIMA_PROFILE,
+#                                          which is colima-linux-vm)
 #   COLIMA_TEST_IMAGE    container image  (default: ubuntu:24.04)
 #
 # macOS-only parts (Keychain, launchctl, Homebrew) are skipped on Linux, so
@@ -21,7 +22,7 @@ set -euo pipefail
 emulate -L zsh
 
 repo_root=${0:A:h:h}
-context=${COLIMA_TEST_CONTEXT:-colima-linux-vm}
+context=${COLIMA_TEST_CONTEXT:-colima-${COLIMA_PROFILE:-linux-vm}}
 image=${COLIMA_TEST_IMAGE:-ubuntu:24.04}
 
 (( $+commands[docker] )) || { print -u2 -- "docker CLI not found"; exit 127 }
