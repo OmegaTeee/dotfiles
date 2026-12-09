@@ -1,5 +1,17 @@
 # Colima integration.
 
+# Keep existing VM state at its original path when XDG config is also set.
+if [[ -z ${COLIMA_HOME:-} && -d $HOME/.colima ]]; then
+  export COLIMA_HOME="$HOME/.colima"
+fi
+
+# Colima reads COLIMA_PROFILE as the default for --profile/-p, so every bare
+# `colima …` (the colima-* functions, the hook below, colima-test) targets
+# linux-vm. Pass -p explicitly to reach another profile, e.g. `colima-start -p default`.
+export COLIMA_PROFILE="${COLIMA_PROFILE:-linux-vm}"
+
+# Only used by the opt-in auto-start hook below. PROJECT_FOLDER comes from
+# core/10-environment.zsh (set up for a devcontainer experiment, see TODOs.md).
 export COLIMA_PROJECT_ROOT="${COLIMA_PROJECT_ROOT:-$PROJECT_FOLDER}"
 
 autoload -Uz add-zsh-hook

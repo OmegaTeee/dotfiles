@@ -1,5 +1,14 @@
 # Secrets quick start
 
+- [x] sdfsdEeXxMm
+- [ ] fsdfs
+- [ ] This framework stores secret values in the macOS login Keychain. It loads them
+      only when a command needs them. Do not put secret values in `.zshrc`,
+      `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.
+- [x] This framework stores secret values in the macOS login Keychain. It loads them
+      only when a command needs them. Do not put secret values in `.zshrc`,
+      `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.
+
 This framework stores secret values in the macOS login Keychain. It loads them
 only when a command needs them. Do not put secret values in `.zshrc`,
 `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.
@@ -19,26 +28,26 @@ truth.
 
 `with_secrets` supports four profiles:
 
-| Profile | Required entry | Optional entries | Extra exports |
-| --- | --- | --- | --- |
-| `github` | `GITHUB_API_KEY`, `GITHUB_PAT` | none | `GITHUB_PERSONAL_ACCESS_TOKEN`, `GITHUB_PAT_TOKEN` from `GITHUB_PAT` |
-| `ai` | `PH_API_TOKEN` | `LM_API_TOKEN`, `HUGGINGFACE_API_KEY`, `OPENROUTER_KEY`, `LMSTUDIO_API_KEY`, `OLLAMA_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `GEMINI_API_KEY` | `OPENAI_API_KEY`, `HF_TOKEN`, `LMSTUDIO_TOKEN` |
-| `services` | none | `OPENCLAW_GATEWAY_TOKEN`, `DISCORD_BOT_API_KEY`, `DISCORD_BOT_TOKEN`, `DISCORD_CLIENT_ID`, `PARALLEL_API_KEY`, `CLOUDFLARE_AUTHTOKEN`, `PUBLIC_CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NETLIFY_AUTH_TOKEN` | none |
-| `all` | none; the profile loaders are best-effort | all entries from the three profiles | all profile exports |
+| Profile    | Required entry                            | Optional entries                                                                                                                                                                                                  | Extra exports                                                        |
+| ---------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `github`   | `GITHUB_API_KEY`, `GITHUB_PAT`            | none                                                                                                                                                                                                              | `GITHUB_PERSONAL_ACCESS_TOKEN`, `GITHUB_PAT_TOKEN` from `GITHUB_PAT` |
+| `ai`       | `PH_API_TOKEN`                            | `LM_API_TOKEN`, `HUGGINGFACE_API_KEY`, `OPENROUTER_KEY`, `LMSTUDIO_API_KEY`, `OLLAMA_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `GEMINI_API_KEY`                                                                | `OPENAI_API_KEY`, `HF_TOKEN`, `LMSTUDIO_TOKEN`                       |
+| `services` | none                                      | `OPENCLAW_GATEWAY_TOKEN`, `DISCORD_BOT_API_KEY`, `DISCORD_BOT_TOKEN`, `DISCORD_CLIENT_ID`, `PARALLEL_API_KEY`, `CLOUDFLARE_AUTHTOKEN`, `PUBLIC_CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NETLIFY_AUTH_TOKEN` | none                                                                 |
+| `all`      | none; the profile loaders are best-effort | all entries from the three profiles                                                                                                                                                                               | all profile exports                                                  |
 
 The `ai` profile uses these service-to-variable mappings:
 
-| Environment variable | Keychain service |
-| --- | --- |
-| `PH_API_TOKEN` | `PH_API_TOKEN` |
-| `LM_API_TOKEN` | `LM_API_TOKEN` |
+| Environment variable  | Keychain service      |
+| --------------------- | --------------------- |
+| `PH_API_TOKEN`        | `PH_API_TOKEN`        |
+| `LM_API_TOKEN`        | `LM_API_TOKEN`        |
 | `HUGGINGFACE_API_KEY` | `HUGGINGFACE_API_KEY` |
-| `OPENROUTER_API_KEY` | `OPENROUTER_KEY` |
-| `LM_STUDIO_API_KEY` | `LMSTUDIO_API_KEY` |
-| `OLLAMA_API_KEY` | `OLLAMA_API_KEY` |
-| `GROQ_API_KEY` | `GROQ_API_KEY` |
-| `MISTRAL_API_KEY` | `MISTRAL_API_KEY` |
-| `GEMINI_API_KEY` | `GEMINI_API_KEY` |
+| `OPENROUTER_API_KEY`  | `OPENROUTER_KEY`      |
+| `LM_STUDIO_API_KEY`   | `LMSTUDIO_API_KEY`    |
+| `OLLAMA_API_KEY`      | `OLLAMA_API_KEY`      |
+| `GROQ_API_KEY`        | `GROQ_API_KEY`        |
+| `MISTRAL_API_KEY`     | `MISTRAL_API_KEY`     |
+| `GEMINI_API_KEY`      | `GEMINI_API_KEY`      |
 
 The service name and variable name differ for `OPENROUTER_API_KEY`,
 `LM_STUDIO_API_KEY`, and the service entries listed in the profile table.
@@ -141,7 +150,7 @@ changes in `.config/zsh/core/20-path.zsh`. After an edit:
 2. Start a fresh Zsh shell.
 3. Run `zsh-doctor`.
 4. Check the effective value with a non-secret command such as `print
-   "$PROJECT_FOLDER"`.
+"$PROJECT_FOLDER"`.
 
 Never use this workflow to store API keys, passwords, npm tokens, or private
 certificates. Use Keychain or the secret store provided by the target service.

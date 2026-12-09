@@ -1,31 +1,37 @@
 # Colima Docker
 
-This guide starts with operating notes for local Colima and Docker use. The larger migration inventory is in [`CLI-MIGRATION-INVENTORY.md`](../../CLI-MIGRATION-INVENTORY.md).
+This guide starts with operating notes for local Colima and Docker use.
 
 ## Ownership boundary
 
-| Area | Owner |
-| --- | --- |
-| macOS host | Colima, Docker client, Docker contexts, VS Code, Keychain-backed secrets, Metal/local model servers. |
-| Colima VM | Linux container runtime and Compose services. |
-| Devcontainer | Project runtimes, dependencies, compilers, linters, tests, and project CLIs. |
+| Area               | Owner                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| macOS host         | Colima, Docker client, Docker contexts, VS Code, Keychain-backed secrets, Metal/local model servers.     |
+| Colima VM          | Linux container runtime and Compose services.                                                            |
+| Devcontainer       | Project runtimes, dependencies, compilers, linters, tests, and project CLIs.                             |
 | Project repository | `.devcontainer/`, Dockerfile, lockfiles, `packageManager`, `pyproject.toml`, and other project metadata. |
 
 Keep host control-plane tools on macOS. Do not copy host PATH or global CLI directories into devcontainers. Install only the tools project metadata needs.
 
 ## Shell functions
 
-| Function | Command |
-| --- | --- |
-| `colima-start` | `colima start "$@"` |
+| Function        | Command              |
+| --------------- | -------------------- |
+| `colima-start`  | `colima start "$@"`  |
 | `colima-status` | `colima status "$@"` |
-| `colima-stop` | `colima stop "$@"` |
+| `colima-stop`   | `colima stop "$@"`   |
 
 The wrappers intentionally pass arguments through to Colima. Use the standard Colima flags you need for CPU, memory, architecture, or runtime changes.
 
+## Default profile
+
+`apps.d/10-colima.zsh` sets `COLIMA_PROFILE=linux-vm`, and Colima uses it whenever no `-p`/`--profile` flag is given. So `colima-start`, `colima-status`, `colima-stop`, the auto-start hook and `colima-test` all work on `linux-vm`. Starting a profile also switches Docker's current context to it (`colima-linux-vm`).
+
+To reach another profile, pass it explicitly (`colima-start -p default`) or override the variable for one command (`COLIMA_PROFILE=default colima-status`).
+
 ## Auto-start behavior
 
-`.config/zsh/apps.d/10-colima.zsh` can start Colima when you enter the project root. It is off by default.
+`config/zsh/apps.d/10-colima.zsh` can start Colima (the `linux-vm` profile) when you enter the project root. It is off by default.
 
 ```zsh
 export ZSH_AUTO_START_COLIMA=1
