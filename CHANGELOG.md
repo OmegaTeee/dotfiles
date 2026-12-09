@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **`TODOs.md` refreshed** against the live system on 2026-11-20. Removed the finished install-method items (done by `sync-home.zsh`) and the validation-entry-point item (done by `scripts/lint.zsh` and CI). Added the still-relevant items from the July `docs/plans/CLI-MIGRATION-INVENTORY.md`, after checking each one: npm globals, broken pipx launchers, `~/.local/bin` provenance. Also added a new item about tools re-creating `~/.zshrc`.
 - **Serena project renamed back to `dotfiles`**, matching the folder and the GitHub repo. The `dotfiles-staging` name only existed to avoid clashing with an old second clone at `~/code/dotfiles`, which is now retired (archived under `~/.local/state/dotfiles/archive/`). `colima-setup` no longer looks for the repo there.
 - **VS Code workspace**: `.vscode/mcp.json` is now a symlink to a root `.mcp.json`, which defines the PromptHub bridge server. The token comes from `${env:PH_API_TOKEN}`, not from the file. Settings add Claude Code preferences and a Markdown preview stylesheet (`docs/markdown.css`). `.vscode/extensions.json` is reformatted.
+- **`PH_DAEMON_MODEL` aligned to llama.cpp router aliases**: set to `daemon` with `LM_STUDIO_MODEL` set explicitly to the LM Studio id `lfm2-1.2b-tool` in `70-ai-clients.zsh`, and the duplicate `LM_STUDIO_API_URL` export removed there.
 - **`home/zshenv`** shebang is now `#!/usr/bin/env zsh`.
 
 ### Removed
@@ -32,3 +33,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 ### Fixed
 - Colima uses the existing `~/.colima` directory explicitly when present, avoiding XDG discovery warnings. An explicit `COLIMA_HOME` still takes precedence.
 - **XDG completions load**: `core/60-completions.zsh` now adds `${XDG_DATA_HOME:-~/.local/share}/zsh/site-functions` to `fpath`. Installers that follow XDG put completions there (zshellcheck's adds `_zshellcheck`), but their usual `fpath+=` line goes into `~/.zshrc`, which this setup never reads. Run `zsh-rebuild-completions` once so the cached completion dump picks up new entries.
+- **Stale `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8` removed**: with current PyTorch the low-watermark default (1.4) exceeds the high watermark (0.8), so any MPS tensor creation in a dotfiles shell crashed with `invalid low watermark ratio`. Reverted to the paired allocator defaults (1.7/1.4).
