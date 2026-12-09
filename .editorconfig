@@ -32,6 +32,3 @@ trim_trailing_whitespace = false
 [*.{sh,zsh,yml}]
 indent_style = space
 indent_size = 2
-
-
-
