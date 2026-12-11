@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **Copilot review and commit-message instructions**: `.github/review-instructions.md` holds a review checklist that puts renames and moves first: leftover call sites, completions, alias arrays, sync mappings, test checks, docs and settings paths. `.github/commit-message-instructions.md` sets the commit style. `.vscode/settings.json` already pointed at that file, but it didn't exist. `github.copilot.chat.reviewSelection.instructions` now points at the review checklist.
 - **Serena onboarding memories** in `.serena/memories/` (`core`, `tech_stack`, `conventions`, `suggested_commands`, `task_completion`).
 - **This changelog.**
+- **llama-router aliases**: `lr-load`/`lr-unload`/`lr-status`/`lr-restart` shortcuts and a `LLAMA_ROUTER_URL` default in `30-llama-cpp.zsh`.
 
 ### Changed
 - **`test-in-colima.zsh` syntax step** now also checks autoload functions and `core/*.sh`.

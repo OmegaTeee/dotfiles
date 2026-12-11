@@ -15,3 +15,12 @@ alias llama-server="${LLAMA_CPP_HOME}/build/bin/llama-server"
 alias llama-cli="${LLAMA_CPP_HOME}/build/bin/llama-cli"
 alias llama-bench="${LLAMA_CPP_HOME}/build/bin/llama-bench"
 alias llama-simple="${LLAMA_CPP_HOME}/build/bin/llama-simple"
+
+# llama.cpp router control shortcuts (launchd service :18080; scripts live in
+# ~/workspaces/prompthub/utilities/llama-router, linked into ~/.local/bin).
+export LLAMA_ROUTER_URL="${LLAMA_ROUTER_URL:-http://127.0.0.1:18080}"
+
+alias lr-status='llama-status'
+alias lr-load='llama-load'
+alias lr-unload='llama-unload'
+alias lr-restart='llama-restart'
