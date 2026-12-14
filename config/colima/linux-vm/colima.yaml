@@ -274,7 +274,10 @@ forceDiskImage: false
 # Size of the disk in GiB for the root filesystem of the virtual machine.
 # This value is ignored if no runtime is in use. i.e. `none` runtime.
 # Default: 20
-rootDisk: 20
+# NOTE: the existing colima-linux-vm instance root disk is 21GiB; Colima
+# refuses to shrink it, so this must stay >= 21 or `colima start` fails
+# with "disk shrinking is not supported".
+rootDisk: 25
 
 # Environment variables for the virtual machine.
 #

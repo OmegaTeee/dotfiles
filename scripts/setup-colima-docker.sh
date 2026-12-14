@@ -25,6 +25,10 @@ install_brew_packages() {
   brew install docker docker-credential-helper docker-compose docker-buildx colima
 }
 
+# The repo's default Colima profile is linux-vm (COLIMA_PROFILE in
+# config/zsh/apps.d/10-colima.zsh), whose Docker context is colima-linux-vm.
+# Pointing Docker at the bare "colima" (default profile) context here would
+# strand it on a context that may not exist until that profile is started.
 write_docker_config() {
   echo "Configuring $docker_config_file..."
   mkdir -p "$docker_config_dir"
@@ -33,7 +37,7 @@ write_docker_config() {
 {
   "auths": {},
   "credsStore": "osxkeychain",
-  "currentContext": "colima"
+  "currentContext": "colima-linux-vm"
 }
 EOL
 }

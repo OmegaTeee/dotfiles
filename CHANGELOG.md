@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **llama-router aliases**: `lr-load`/`lr-unload`/`lr-status`/`lr-restart` shortcuts and a `LLAMA_ROUTER_URL` default in `30-llama-cpp.zsh`.
 
 ### Changed
+- **Colima paths fixed**: `setup-colima-docker.sh` now writes Docker's `currentContext` as `colima-linux-vm` (this repo's default profile) instead of the default-profile `colima` context, and the `linux-vm` profile's `rootDisk` is 25 — the existing instance disk is 21 GiB and Colima refuses to shrink it, so `rootDisk: 20` made `colima start` fail fatally. Verified: `colima start -p linux-vm` succeeds and `test-in-colima.zsh` PASSes.
 - **Bun global bin on PATH + OpenCode secret**: `20-path.zsh` adds `~/.cache/.bun/bin` (bun-global shims such as `claude`/`opencode-browser`; note it prepends ahead of `~/.bun/bin`), and `40-secrets.zsh` maps `OPENCODE_API_KEY` from the Keychain (item verified present; values never in repo). Cleaned junk lines from the secrets quick-start manual.
 - **`test-in-colima.zsh` syntax step** now also checks autoload functions and `core/*.sh`.
 - **Agent guidance consolidated in `AGENTS.md`**: fixed stale pre-XDG `.config/zsh/...` paths, moved the general tool guidance (Headroom, RTK, ast-grep, difft, scc) out of `CLAUDE.md`, and added a "where changes go" table, the rules that are easy to break, and a Serena section stating that it only covers bash files. `CLAUDE.md` now imports `AGENTS.md` with `@AGENTS.md` and keeps only Claude-specific notes.
