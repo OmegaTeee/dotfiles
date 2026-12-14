@@ -94,7 +94,7 @@ Tools are optional and may not exist in every agent or environment. Check before
 ### Serena
 
 - The project is registered as `dotfiles`, matching the folder and the GitHub repo.
-- Only the bash language server is active, so symbol tools work on `scripts/setup-colima-docker.sh` and nothing else. They reject `.zsh` files and autoload functions, and they misread `core/65-completions-ast-grep.sh`. Use text search for zsh code.
+- The `shell` language server (external `shell-lsp`, registered via `scripts/serena-shell-adapter/` installed into Serena's uv venv) covers `.sh`/`.bash`/`.zsh`, so symbol tools work across the zsh modules. Reinstall the adapter after every `uv tool upgrade serena-agent` (see that directory's README). `core/65-completions-ast-grep.sh` is zsh despite its extension — don't run shellcheck on it or "fix" it to bash.
 - Project memories are in `.serena/memories/`. Start with `core`.
 
 ### Other code tools

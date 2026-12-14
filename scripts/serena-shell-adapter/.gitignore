@@ -1,0 +1,4 @@
+bdist*/
+lib/
+*.egg-info/
+__pycache__/

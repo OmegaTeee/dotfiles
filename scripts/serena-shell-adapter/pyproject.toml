@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serena-shell-adapter"
+version = "0.1.0"
+description = "Serena/SolidLSP adapter registering the external shell-lsp binary (bash/zsh) as the 'shell' language server"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.entry-points."solidlsp.language_server_registration"]
+shell = "serena_shell_adapter:register"
+
+[tool.setuptools]
+packages = ["serena_shell_adapter"]
