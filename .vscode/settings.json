@@ -1,7 +1,7 @@
 {
   "github.copilot.chat.commitMessageGeneration.instructions": [{ "file": ".github/commit-message-instructions.md" }],
   "github.copilot.chat.reviewSelection.instructions": [{ "file": ".github/review-instructions.md" }],
-  "markdown.styles": [".vscode/markdown.css"],
+  // "markdown.styles": [".vscode/markdown.css"],
   // ── Explorer/Editor  ──────────────────────────────────
   "files.exclude": {
     "*.zwc": true,
