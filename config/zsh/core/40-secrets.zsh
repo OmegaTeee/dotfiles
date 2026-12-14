@@ -71,6 +71,7 @@ secrets_load_ai() {
   secret_export GROQ_API_KEY GROQ_API_KEY || true
   secret_export MISTRAL_API_KEY MISTRAL_API_KEY || true
   secret_export GEMINI_API_KEY GEMINI_API_KEY || true
+  secret_export OPENCODE_API_KEY OPENCODE_API_KEY || true
 
   export OPENAI_API_KEY="$PH_API_TOKEN"
   export HF_TOKEN="${HUGGINGFACE_API_KEY:-}"

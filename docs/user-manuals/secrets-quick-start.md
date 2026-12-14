@@ -1,14 +1,5 @@
 # Secrets quick start
 
-- [x] sdfsdEeXxMm
-- [ ] fsdfs
-- [ ] This framework stores secret values in the macOS login Keychain. It loads them
-      only when a command needs them. Do not put secret values in `.zshrc`,
-      `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.
-- [x] This framework stores secret values in the macOS login Keychain. It loads them
-      only when a command needs them. Do not put secret values in `.zshrc`,
-      `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.
-
 This framework stores secret values in the macOS login Keychain. It loads them
 only when a command needs them. Do not put secret values in `.zshrc`,
 `.config/zsh`, `.npmrc`, `devcontainer.json`, shell history, or this manual.

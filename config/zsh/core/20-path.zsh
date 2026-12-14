@@ -12,6 +12,7 @@ typeset -a candidate_paths=(
  "$HOME/.dotnet/tools"
  "$HOME/.lmstudio/bin"
  "$HOME/.opencode/bin"
+ "$HOME/.cache/.bun/bin"
 )
 
 local directory
