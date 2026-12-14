@@ -1,0 +1,13 @@
+#!/bin/zsh
+# Ornith harness launcher. The canonical implementation lives in the
+# PromptHub repo (utilities/ornith-harness/harness.py) so it stays next to
+# the memory/RAG/cli-coder backends it calls; this wrapper exists so
+# dotfiles sync installs `ornith-harness` on PATH like other local tools.
+local harness="${ORNITH_HARNESS:-$HOME/workspaces/prompthub/utilities/ornith-harness/harness.py}"
+
+if [[ ! -r $harness ]]; then
+  print -u2 -- "ornith-harness: $harness not found (set ORNITH_HARNESS)"
+  exit 127
+fi
+
+exec python3 "$harness" "$@"

@@ -8,3 +8,8 @@ home/headroom
 **/*.backup.*
 node_modules/
 .tokensave/
+
+# local/bin/ is synced to ~/.local/bin; keep tool wrappers there trackable
+# despite the global [Bb]in/ ignore pattern.
+!local/bin/
+!local/bin/*

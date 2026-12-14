@@ -24,3 +24,9 @@ alias lr-status='llama-status'
 alias lr-load='llama-load'
 alias lr-unload='llama-unload'
 alias lr-restart='llama-restart'
+
+# Ornith harness (memory + RAG + docs grounded Q&A, :18080 ornith alias).
+# Canonical code in ~/workspaces/prompthub/utilities/ornith-harness;
+# local/bin/ornith-harness (synced) puts it on PATH.
+alias hask='ornith-harness ask'
+alias hstatus='ornith-harness status'
