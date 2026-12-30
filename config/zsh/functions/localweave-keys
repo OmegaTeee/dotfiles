@@ -1,0 +1,14 @@
+#autoload
+emulate -L zsh
+
+(
+  # -q skips chpwd hooks, so `localweave-keys rotate <client> | pbcopy` copies
+  # only the key.
+  cd -q "${XDG_DATA_HOME:-$HOME/.local/share}/localweave" || return
+  # Versions without cli.py ignore their arguments and start a second router.
+  if [[ ! -f src/localweave/cli.py ]]; then
+    print -u2 -- "localweave-keys: $PWD is too old; run scripts/deploy.zsh in the LocalWeave repo first"
+    return 1
+  fi
+  command .venv/bin/localweave keys "$@"
+)

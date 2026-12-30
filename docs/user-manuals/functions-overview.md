@@ -40,6 +40,7 @@ See [Colima Docker](colima-docker.md) for host/container boundaries and common c
 | `claude-local` | Run `claude` with AI secrets loaded through the Keychain wrapper. |
 | `goose-local` | Run `goose` with AI secrets loaded through the Keychain wrapper. |
 | `cherry-local` | Open Cherry Studio with AI secrets loaded through the Keychain wrapper. |
+| `localweave-keys <action>` | Manage the client API keys of the deployed LocalWeave router: `list`, `add <client>`, `rotate <client>` or `revoke <client>`. A new key is shown once; add `\| pbcopy` to copy it instead. |
 | `prompthub-keys` | Run PromptHub key management from the PromptHub app virtual environment. |
 
 ## Headroom deployments
