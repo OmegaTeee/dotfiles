@@ -141,7 +141,7 @@ Headroom's own state in `~/.headroom` (databases, logs, deploy scripts containin
 
 `localweave-router` (restart, or start if it was stopped), `localweave-router-stop`, `localweave-health` (`:9100/health`) and `localweave-logs` (`~/.local/state/localweave/localweave.log`), in [`apps.d/50-localweave.zsh`](config/zsh/apps.d/50-localweave.zsh). The deploy clone is `~/.local/share/localweave`; the source and installers are in `~/workspaces/OmegaTee/LocalWeave`.
 
-`prompthub-keys` still runs the archived PromptHub key manager; LocalWeave has no equivalent command yet.
+`localweave-keys` manages the router's client API keys: `list`, `add <client>`, `rotate <client>` or `revoke <client>`. A new key is shown only once, so copy it straight away with `localweave-keys rotate <client> | pbcopy`. `prompthub-keys` still runs the archived PromptHub key manager.
 
 ## Secrets
 
