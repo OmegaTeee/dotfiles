@@ -9,7 +9,6 @@
     //   "program": "${workspaceFolder}/app.py",
     //   "console": "integratedTerminal",
     //   "env": {
-    //     "OPENAI_API_KEY": "${env:OPENAI_API_KEY}",
     //     "HF_TOKEN": "${env:HF_TOKEN}",
     //     "LMSTUDIO_TOKEN": "${env:LMSTUDIO_TOKEN}"
     //   }

@@ -22,7 +22,7 @@ truth.
 | Profile    | Required entry                            | Optional entries                                                                                                                                                                                                  | Extra exports                                                        |
 | ---------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `github`   | `GITHUB_API_KEY`, `GITHUB_PAT`            | none                                                                                                                                                                                                              | `GITHUB_PERSONAL_ACCESS_TOKEN`, `GITHUB_PAT_TOKEN` from `GITHUB_PAT` |
-| `ai`       | `PH_API_TOKEN`                            | `LM_API_TOKEN`, `HUGGINGFACE_API_KEY`, `OPENROUTER_KEY`, `LMSTUDIO_API_KEY`, `OLLAMA_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `GEMINI_API_KEY`                                                                | `OPENAI_API_KEY`, `HF_TOKEN`, `LMSTUDIO_TOKEN`                       |
+| `ai`       | none                                      | `LM_API_TOKEN`, `HUGGINGFACE_API_KEY`, `OPENROUTER_KEY`, `LMSTUDIO_API_KEY`, `OLLAMA_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `GEMINI_API_KEY`                                                                | `HF_TOKEN`, `LMSTUDIO_TOKEN`                                         |
 | `services` | none                                      | `OPENCLAW_GATEWAY_TOKEN`, `DISCORD_BOT_API_KEY`, `DISCORD_BOT_TOKEN`, `DISCORD_CLIENT_ID`, `PARALLEL_API_KEY`, `CLOUDFLARE_AUTHTOKEN`, `PUBLIC_CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NETLIFY_AUTH_TOKEN` | none                                                                 |
 | `all`      | none; the profile loaders are best-effort | all entries from the three profiles                                                                                                                                                                               | all profile exports                                                  |
 
@@ -30,7 +30,6 @@ The `ai` profile uses these service-to-variable mappings:
 
 | Environment variable  | Keychain service      |
 | --------------------- | --------------------- |
-| `PH_API_TOKEN`        | `PH_API_TOKEN`        |
 | `LM_API_TOKEN`        | `LM_API_TOKEN`        |
 | `HUGGINGFACE_API_KEY` | `HUGGINGFACE_API_KEY` |
 | `OPENROUTER_API_KEY`  | `OPENROUTER_KEY`      |
@@ -53,13 +52,13 @@ read -r -s 'secret_value?Secret value: '
 print
 security add-generic-password \
   -a "$USER" \
-  -s "PH_API_TOKEN" \
+  -s "LM_API_TOKEN" \
   -w "$secret_value" \
   -U
 unset secret_value
 ```
 
-Replace `PH_API_TOKEN` with the required Keychain service name. The `-U` flag
+Replace `LM_API_TOKEN` with the required Keychain service name. The `-U` flag
 updates an existing item or adds it when no matching item exists.
 
 Use a unique service name for a new variable. Do not reuse a service name for
@@ -73,7 +72,7 @@ writing its value to the terminal:
 ```zsh
 if security find-generic-password \
   -a "$USER" \
-  -s "PH_API_TOKEN" \
+  -s "LM_API_TOKEN" \
   >/dev/null 2>&1; then
   print 'Keychain entry exists'
 else
@@ -84,9 +83,9 @@ fi
 To test a loaded variable without displaying it:
 
 ```zsh
-secret_export PH_API_TOKEN PH_API_TOKEN
-[[ -n "$PH_API_TOKEN" ]] && print 'Secret loaded'
-unset PH_API_TOKEN
+secret_export LM_API_TOKEN LM_API_TOKEN
+[[ -n "$LM_API_TOKEN" ]] && print 'Secret loaded'
+unset LM_API_TOKEN
 ```
 
 Do not use `security ... -w`, `printenv`, `env`, or `echo` to display a secret
@@ -129,7 +128,7 @@ security delete-generic-password \
 
 Run the verification check after the change. A missing optional entry is normal
 for profiles that do not use that service. A missing required entry stops the
-`github` or `ai` profile command. The `all` profile is best-effort and continues
+`github` profile command. The `all` profile is best-effort and continues
 when an individual profile entry is missing.
 
 ## Non-secret environment variables

@@ -1,16 +1,14 @@
 {
   "inputs": [],
   "servers": {
-    "prompthub/bridge": {
+    "localweave/bridge": {
       "type": "stdio",
       "command": "node",
-      "args": ["/Users/visualval/.local/share/prompthub/mcps/prompthub-bridge.js"],
-      "cwd": "/Users/visualval/.local/share/prompthub/mcps/",
+      "args": ["/Users/visualval/.local/share/localweave/bridge/localweave-bridge.js"],
+      "cwd": "/Users/visualval/.local/share/localweave/bridge/",
       "env": {
-        "AUTHORIZATION": "Bearer ${env:PH_API_TOKEN}",
-        "PROMPTHUB_URL": "http://127.0.0.1:9090",
+        "LOCALWEAVE_URL": "http://127.0.0.1:9100",
         "CLIENT_NAME": "vscode",
-        "API_KEY": "${env:PH_API_TOKEN}",
         "TOOL_DISCLOSURE": "progressive",
         "TIER1_SERVERS": "sequential-thinking,context7,memory",
         "EXCLUDE_TOOLS": "perplexity-comet,duckduckgo"
