@@ -6,18 +6,18 @@ Instructions for coding agents working in this repository. [`CLAUDE.md`](CLAUDE.
 
 A plain-Zsh configuration for macOS, using an XDG layout and no plugin manager.
 
-**This repo is a staging copy.** Editing a file here does not change the live shell. Changes go live only when the user runs `scripts/sync-home.zsh`. Don't run it unless the user asks; `--dry-run` is always safe.
+**On this Mac, `~/.zshenv` and `~/.config/zsh` are symlinks into this repo** (installed with `scripts/sync-home.zsh --link`). Editing `home/zshenv` or anything under `config/zsh/` changes the next shell the user opens, so run `zsh scripts/lint.zsh` before saving a shell change. Other mappings are still copies and go live only when the user runs `scripts/sync-home.zsh`. Don't run it unless the user asks; `--dry-run` is always safe.
 
 | Repo path                    | Installed to                    | Notes                                     |
 | ---------------------------- | ------------------------------- | ----------------------------------------- |
-| `home/zshenv`                | `~/.zshenv`                     | Sets `XDG_*` and `ZDOTDIR=~/.config/zsh`  |
-| `config/zsh/`                | `~/.config/zsh/`                | Whole folder is replaced on every sync    |
+| `home/zshenv`                | `~/.zshenv`                     | Symlink (`--link`). Sets `XDG_*` and `ZDOTDIR` |
+| `config/zsh/`                | `~/.config/zsh/`                | Symlink to the whole folder (`--link`); copied without it |
 | `config/colima/<p>/colima.yaml` | `~/.colima/<p>/colima.yaml`  | Only if that Colima profile exists        |
 | `local/bin/*`                | `~/.local/bin/`                 | Individual files                          |
 | `macos/LaunchAgents/*.plist` | `~/Library/LaunchAgents/`       | Reloaded with `launchctl`                 |
 | `scripts/`, `docs/`          | not installed                   | Sync and test tools, user manuals         |
 
-Every path in this file is relative to the repo root. Don't edit `~/.config/zsh/` directly: the next sync replaces it.
+Every path in this file is relative to the repo root. Edit `config/zsh/`, not `~/.config/zsh/`; they are the same files, but repo paths keep diffs and reviews clear. Files that zsh or macOS write into `$ZDOTDIR` (`.zsh_sessions/`, `.zsh_history`, `*.zwc`) now land in `config/zsh/` and are gitignored. `.p10k.zsh` is tracked, so `p10k configure` shows up as a diff.
 
 ## Where changes go
 

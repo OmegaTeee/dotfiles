@@ -13,3 +13,7 @@ node_modules/
 # despite the global [Bb]in/ ignore pattern.
 !local/bin/
 !local/bin/*
+
+# zsh runtime files written into $ZDOTDIR once ~/.config/zsh links here
+config/zsh/.zsh_sessions/
+config/zsh/.zsh_history
