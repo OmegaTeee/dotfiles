@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **llama-router aliases**: `lr-load`/`lr-unload`/`lr-status`/`lr-restart` shortcuts and a `LLAMA_ROUTER_URL` default in `30-llama-cpp.zsh`.
 
 ### Changed
+- **`PH_ROUTER_URL` and the VS Code MCP bridge point at LocalWeave (:9100)**: `core/10-environment.zsh` exports `LOCALWEAVE_URL` (the name LocalWeave's tools read) and keeps `PH_ROUTER_URL` as an alias for it; `.mcp.json` runs `localweave-bridge.js` from the deploy clone instead of the retired PromptHub bridge on :9090, and drops the unused auth env vars.
 - **`LLAMA_ROUTER_URL` defaults to `:9180`** in `30-llama-cpp.zsh` (was the dead `:18080`), and its comments point at the LocalWeave `llama-router` and `ornith-harness` packages.
 - **Colima paths fixed**: `setup-colima-docker.sh` now writes Docker's `currentContext` as `colima-linux-vm` (this repo's default profile) instead of the default-profile `colima` context, and the `linux-vm` profile's `rootDisk` is 25 — the existing instance disk is 21 GiB and Colima refuses to shrink it, so `rootDisk: 20` made `colima start` fail fatally. Verified: `colima start -p linux-vm` succeeds and `test-in-colima.zsh` PASSes.
 - **Bun global bin on PATH + OpenCode secret**: `20-path.zsh` adds `~/.cache/.bun/bin` (bun-global shims such as `claude`/`opencode-browser`; note it prepends ahead of `~/.bun/bin`), and `40-secrets.zsh` maps `OPENCODE_API_KEY` from the Keychain (item verified present; values never in repo). Cleaned junk lines from the secrets quick-start manual.
@@ -34,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/). This rep
 - **`home/zshenv`** shebang is now `#!/usr/bin/env zsh`.
 
 ### Removed
+- **`PH_API_TOKEN` and `OPENAI_API_KEY`**: leftovers from PromptHub and an old Qwen Code setup, removed from `core/40-secrets.zsh` and `core/10-environment.zsh`. `with_secrets ai` no longer has a required Keychain entry.
 - **`docs/plans/CLI-MIGRATION-INVENTORY.md`**: a July 2026 snapshot. Its still-valid items moved to `TODOs.md`.
 - **Tracked `.DS_Store` files** (`.serena/`, `docs/`, `home/`). `.gitignore` already excluded them; these were committed before that rule.
 - **`config/zsh/themes/`**: an unused symlink into the versioned Homebrew path `Cellar/powerlevel10k/1.20.0`, which would have broken on the next `brew upgrade`, and a byte-identical copy of Homebrew's `powerlevel10k.zsh-theme`. Nothing loaded either. `core/90-prompt.zsh` sources the theme from `/opt/homebrew/share/powerlevel10k`, which Homebrew repoints on upgrade.

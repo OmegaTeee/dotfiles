@@ -4,7 +4,7 @@
 # This keeps API keys out of the parent shell, .zshrc, and VS Code settings.
 #
 # Example patterns:
-#   with_secrets ai env | grep OPENAI_API_KEY
+#   with_secrets ai codex --version
 #   with_secrets ai code .
 #   with_secrets github gh auth status
 #   with_secrets services npm run deploy
@@ -62,7 +62,6 @@ secrets_load_github() {
 }
 
 secrets_load_ai() {
-  secret_export PH_API_TOKEN PH_API_TOKEN || return
   secret_export LM_API_TOKEN LM_API_TOKEN || true
   secret_export HUGGINGFACE_API_KEY HUGGINGFACE_API_KEY || true
   secret_export OPENROUTER_API_KEY OPENROUTER_KEY || true
@@ -73,7 +72,6 @@ secrets_load_ai() {
   secret_export GEMINI_API_KEY GEMINI_API_KEY || true
   secret_export OPENCODE_API_KEY OPENCODE_API_KEY || true
 
-  export OPENAI_API_KEY="$PH_API_TOKEN"
   export HF_TOKEN="${HUGGINGFACE_API_KEY:-}"
   export LMSTUDIO_TOKEN="${LM_STUDIO_API_KEY:-}"
 }
