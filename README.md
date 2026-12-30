@@ -9,18 +9,21 @@ A small Zsh configuration for macOS that keeps `$HOME` clean. It follows the [XD
 - **Test before you apply.** `colima-test` runs the whole setup in a throwaway Linux container first.
 
 > [!IMPORTANT]
-> This repo is a **staging copy**. Editing files here does not change your live shell. Changes go live only when you run [`scripts/sync-home.zsh`](scripts/sync-home.zsh).
+> On this Mac, `~/.zshenv` and `~/.config/zsh` are **symlinks into this repo** (`scripts/sync-home.zsh --link`). Edits to `home/zshenv` and `config/zsh/` are live in the next shell, so lint before you save. Everything else (`local/bin`, LaunchAgents, Colima) is still copied by [`scripts/sync-home.zsh`](scripts/sync-home.zsh).
 
 ## Making a change
 
 ```zsh
 cd ~/workspaces/dotfiles
-# 1. Edit files in the repo.
-colima-test                        # 2. Test in a throwaway container.
-./scripts/sync-home.zsh --dry-run  # 3. Preview what would change on this Mac.
-./scripts/sync-home.zsh            # 4. Apply. Replaced files are backed up first.
-exec zsh && zsh-doctor             # 5. Reload and check.
+# 1. Edit files in the repo. Zsh changes are live in the next shell.
+zsh scripts/lint.zsh               # 2. Syntax-check before opening a shell.
+colima-test                        # 3. Test in a throwaway container.
+./scripts/sync-home.zsh --dry-run  # 4. Preview what else would change on this Mac.
+./scripts/sync-home.zsh            # 5. Apply copies. Replaced files are backed up first.
+exec zsh && zsh-doctor             # 6. Reload and check.
 ```
+
+To set up the links on a new Mac, run `./scripts/sync-home.zsh --link` once. Later syncs keep the links (they are sticky); `--copy` turns them back into copies. The Colima test always uses copies.
 
 On the very first run `colima-test` isn't installed yet, so use `zsh scripts/test-in-colima.zsh` instead.
 
@@ -28,8 +31,8 @@ On the very first run `colima-test` isn't installed yet, so use `zsh scripts/tes
 
 | Repo path                             | Installed to                      | How                                        |
 | ------------------------------------- | --------------------------------- | ------------------------------------------ |
-| `home/zshenv`                         | `~/.zshenv`                       | Single file. Sets `XDG_*` and `ZDOTDIR`.   |
-| `config/zsh/`                         | `~/.config/zsh/` (`$ZDOTDIR`)     | The whole folder is replaced.              |
+| `home/zshenv`                         | `~/.zshenv`                       | Symlink with `--link`, else copied. Sets `XDG_*` and `ZDOTDIR`. |
+| `config/zsh/`                         | `~/.config/zsh/` (`$ZDOTDIR`)     | Symlink with `--link`, else the whole folder is replaced. |
 | `config/colima/<profile>/colima.yaml` | `~/.colima/<profile>/colima.yaml` | Only if that profile already exists.       |
 | `local/bin/*`                         | `~/.local/bin/`                   | Individual files.                          |
 | `macos/LaunchAgents/*.plist`          | `~/Library/LaunchAgents/`         | Then reloaded with `launchctl`. macOS only. |
@@ -45,7 +48,7 @@ The repo has no hidden folders for config (`home/zshenv` rather than `.zshenv`, 
 - **Leaves Colima alone** apart from `colima.yaml`. VM disks and sockets are untouched. After `colima.yaml` changes, restart the VM: `colima stop -p <p> && colima start -p <p>`.
 
 > [!WARNING]
-> Because `~/.config/zsh` is replaced as a whole, anything you add there by hand gets moved into the backup on the next sync. Make the change in the repo instead. Your history is safe: it lives in `~/.local/state/zsh/history`.
+> In copy mode, `~/.config/zsh` is replaced as a whole, so anything added there by hand gets moved into the backup on the next sync. In link mode it is the repo folder, so anything written there shows up in `git status` (runtime files like `.zsh_sessions/` and `*.zwc` are gitignored). Your history is safe either way: it lives in `~/.local/state/zsh/history`.
 
 ### Runtime files
 
@@ -65,7 +68,7 @@ The repo has no hidden folders for config (`home/zshenv` rather than `.zshenv`, 
 ~/.config/zsh/.zshrc         instant prompt, starts the startup timer
   └─ init.zsh                the loader
        ├─ core/*.zsh         environment, PATH, mise, options, secrets, autoload, completions, prompt
-       ├─ apps.d/*.zsh       per-tool setup: npm, pnpm, Colima, Headroom, PromptHub, AI clients …
+       ├─ apps.d/*.zsh       per-tool setup: npm, pnpm, Colima, Headroom, LocalWeave, AI clients …
        └─ plugins.d/*.plugin.zsh
 ```
 
@@ -134,9 +137,11 @@ Headroom's own state in `~/.headroom` (databases, logs, deploy scripts containin
 
 `claude-local`, `codex-local`, `goose-local` and `cherry-local` (Cherry Studio) start each app with its API keys loaded, through `with_secrets ai`.
 
-### PromptHub
+### LocalWeave
 
-`prompthub-keys`, `prompthub-router`, `prompthub-router-stop`, `prompthub-health` and `prompthub-logs`. PromptHub lives in `$PROMPTHUB_HOME` (`~/.local/share/prompthub`).
+`localweave-router` (restart, or start if it was stopped), `localweave-router-stop`, `localweave-health` (`:9100/health`) and `localweave-logs` (`~/.local/state/localweave/localweave.log`), in [`apps.d/50-localweave.zsh`](config/zsh/apps.d/50-localweave.zsh). The deploy clone is `~/.local/share/localweave`; the source and installers are in `~/workspaces/OmegaTee/LocalWeave`.
+
+`prompthub-keys` still runs the archived PromptHub key manager; LocalWeave has no equivalent command yet.
 
 ## Secrets
 

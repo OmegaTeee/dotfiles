@@ -8,4 +8,4 @@
 - Testing: Colima Docker context `colima-linux-vm`, image `ubuntu:24.04` (overridable via `COLIMA_TEST_CONTEXT`, `COLIMA_TEST_IMAGE`); CI uses `COLIMA_TEST_CONTEXT=default`. macOS-only bits (Keychain, launchctl, brew) skipped on Linux.
 - Linters: `shellcheck`, `shfmt` (bash only), `zshellcheck` (zsh linter, `~/.local/bin`; used by the VS Code rewdy.zshellcheck extension, not yet in lint.zsh/CI).
 - Completions: `core/60-completions.zsh` adds Homebrew site-functions and XDG `~/.local/share/zsh/site-functions`; dump is cached (`compinit -C`), so new completions need `zsh-rebuild-completions`.
-- Integrations configured in `apps.d/`: headroom proxy profiles (`init-visualval` :8787, `visualval-lmstudio` :8788), PromptHub (`$PROMPTHUB_HOME`=`~/.local/share/prompthub`), llama.cpp, goose, AI clients.
+- Integrations configured in `apps.d/`: headroom proxy profiles (`init-visualval` :8787, `visualval-lmstudio` :8788), LocalWeave (`50-localweave.zsh`, router :9100, deploy `~/.local/share/localweave`; `~/.config/zsh` and `~/.zshenv` are symlinks into the repo via `sync-home.zsh --link`), llama.cpp, goose, AI clients.

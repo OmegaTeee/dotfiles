@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Copy repo-managed config into an XDG-style home.
+# Install repo-managed config into an XDG-style home.
 #
-#   scripts/sync-home.zsh [--dry-run] [--home DIR]
+#   scripts/sync-home.zsh [--dry-run] [--home DIR] [--link|--copy]
 #
 # Mappings (repo -> target):
 #   home/zshenv                       -> ~/.zshenv
@@ -14,6 +14,12 @@
 #   ~/.local/state/dotfiles/backups/<epoch>/<path relative to home>
 #
 # --home lets the Colima test harness sync into a throwaway directory.
+#
+# --link makes ~/.zshenv and ~/.config/zsh symlinks into this repo, so edits
+# here are live in the next shell and anything written there (p10k configure,
+# tool installers) shows up in `git status`. Links are sticky: a later sync
+# without --link leaves a link that already points at the repo alone. --copy
+# replaces such links with copies again. Other mappings are always copied.
 
 set -euo pipefail
 emulate -L zsh
@@ -24,9 +30,10 @@ script_dir=${0:A:h}
 repo_root=${script_dir:h}
 target_home=$HOME
 dry_run=0
+mode=auto   # auto: keep existing repo links, copy otherwise | link | copy
 
 usage() {
-  print -r -- "Usage: ${0:t} [--dry-run|-n] [--home DIR]"
+  print -r -- "Usage: ${0:t} [--dry-run|-n] [--home DIR] [--link|--copy]"
 }
 
 while (( $# )); do
@@ -34,6 +41,8 @@ while (( $# )); do
     -n|--dry-run) dry_run=1; shift ;;
     --home)       target_home=${2:?--home needs a directory}; shift 2 ;;
     --home=*)     target_home=${1#--home=}; shift ;;
+    --link)       mode=link; shift ;;
+    --copy)       mode=copy; shift ;;
     -h|--help)    usage; exit 0 ;;
     *)            usage >&2; exit 2 ;;
   esac
@@ -53,7 +62,7 @@ pp() { print -r -- "~${1#$target_home}" }
 
 log() {
   local tag=$1; shift
-  if (( dry_run )) && [[ $tag == (new|update|retire) ]]; then
+  if (( dry_run )) && [[ $tag == (new|update|retire|link) ]]; then
     tag="would-$tag"
   fi
   printf '  %-14s %s\n' "$tag" "$*"
@@ -68,12 +77,49 @@ backup() {
   (( n_backed_up++ )) || true
 }
 
+# True when $2 is a symlink that resolves to $1.
+is_repo_link() {
+  [[ -L $2 && ${2:A} == ${1:A} ]]
+}
+
+# Replace $2 with a symlink to $1 (backing up whatever was there). Sets REPLY.
+link_path() {
+  local src=$1 dst=$2
+  if is_repo_link "$src" "$dst"; then
+    log same "$(pp "$dst") (linked)"; (( n_same++ )) || true; REPLY=same; return 0
+  fi
+  log link "$(pp "$dst") -> $src"
+  backup "$dst"
+  if (( ! dry_run )); then
+    mkdir -p "${dst:h}"
+    ln -s "$src" "$dst"
+  fi
+  (( n_changed++ )) || true
+  REPLY=changed
+}
+
+# Install a zsh mapping ($1 = file|tree) according to $mode.
+install_zsh() {
+  local kind=$1 src=$2 dst=$3
+  if [[ $mode == link ]]; then
+    link_path "$src" "$dst"
+  elif [[ $mode == auto ]] && is_repo_link "$src" "$dst"; then
+    log same "$(pp "$dst") (linked)"; (( n_same++ )) || true; REPLY=same
+  elif [[ $kind == tree ]]; then
+    replace_tree "$src" "$dst"
+  else
+    replace_file "$src" "$dst"
+  fi
+}
+
 # Sets REPLY to "changed" or "same".
 replace_file() {
   local src=$1 dst=$2
   # cmp follows symlinks: a link to identical content (e.g. a LaunchAgent
   # linked to a system-wide copy) is left alone instead of being replaced.
-  if [[ -f $dst ]] && cmp -s "$src" "$dst"; then
+  # --copy must still replace a link into the repo, even though cmp matches.
+  if [[ -f $dst ]] && cmp -s "$src" "$dst" &&
+     ! { [[ $mode == copy ]] && is_repo_link "$src" "$dst" }; then
     if [[ -L $dst ]]; then
       log same "$(pp "$dst") (symlink -> $(readlink "$dst"))"
     else
@@ -133,11 +179,11 @@ replace_tree() {
   (( n_changed++ )) || true
 }
 
-print -r -- "Syncing $repo_root -> $target_home$( (( dry_run )) && print ' (dry run)')"
+print -r -- "Syncing $repo_root -> $target_home (mode: $mode)$( (( dry_run )) && print ' (dry run)')"
 
 # 1. Zsh bootstrap + ZDOTDIR tree
-replace_file "$repo_root/home/zshenv" "$target_home/.zshenv"
-replace_tree "$repo_root/config/zsh"  "$target_home/.config/zsh"
+install_zsh file "$repo_root/home/zshenv" "$target_home/.zshenv"
+install_zsh tree "$repo_root/config/zsh"  "$target_home/.config/zsh"
 
 # With ZDOTDIR set, ~/.zshrc and ~/.zprofile are never read. Retire them so
 # nobody edits a dead file (tools like headroom append blocks there).
